@@ -9,7 +9,7 @@ return {
             "hrsh7th/cmp-nvim-lsp",
         },
         config = function()
-            vim.lsp.set_log_level(vim.log.levels.OFF)
+            vim.lsp.log.set_level(vim.log.levels.OFF)
             vim.lsp.inlay_hint.enable(true, nil)
 
             vim.diagnostic.config({
@@ -30,8 +30,7 @@ return {
                 },
             })
 
-            vim.lsp.handlers["textDocument/hover"] = vim.lsp.with(
-                vim.lsp.handlers.hover, {
+            vim.lsp.buf.hover({
                     max_width = math.floor(vim.api.nvim_win_get_width(0) * 0.5),
                     max_height = math.floor(vim.api.nvim_win_get_height(0) * 0.8),
                     focusable = false,

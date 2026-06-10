@@ -11,17 +11,17 @@ return {
             vim.cmd([[colorscheme gruvbox-material]])
         end,
     },
-    {
-        "nvim-treesitter/nvim-treesitter",
-        build = ":TSUpdate",
-        event = { "BufReadPre", "BufNewFile" },
-        config = function()
-            require("nvim-treesitter.configs").setup({
-                ensure_installed = { "cpp", "dart", "kotlin" },
-                highlight = { enable = true },
-            })
-        end,
-    },
+    -- {
+    --     "nvim-treesitter/nvim-treesitter",
+    --     build = ":TSUpdate",
+    --     event = { "BufReadPre", "BufNewFile" },
+    --     config = function()
+    --         require("nvim-treesitter.configs").setup({
+    --             ensure_installed = { "cpp", "dart", "kotlin" },
+    --             highlight = { enable = true },
+    --         })
+    --     end,
+    -- },
     {
         "voldikss/vim-floaterm",
         init = function()

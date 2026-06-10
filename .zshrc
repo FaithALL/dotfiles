@@ -12,7 +12,7 @@ esac
 setopt PROMPT_SUBST
 function parse_git_info() {
     local branch_name_color=$'%F{yellow}'
-    local branch_name="$(git symbolic-ref --short HEAD 2> /dev/null)"
+    local branch_name="$(git rev-parse --abbrev-ref HEAD 2>/dev/null)"
     if [ -n "$branch_name" ]; then
         printf "%s%s " "$branch_name_color" "$branch_name"
     fi
@@ -20,7 +20,6 @@ function parse_git_info() {
 PROMPT='%B%F{blue}%~ $(parse_git_info)%f%b'
 
 # 小写字母也可以匹配大写字母, https://superuser.com/questions/1092033/how-can-i-make-zsh-tab-completion-fix-capitalization-errors-for-directories-and
-autoload -Uz compinit && compinit
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
 
 # 使用Emacs风格的键绑定
@@ -88,3 +87,6 @@ apply_plugin() {
 
 apply_plugin zsh-users/zsh-autosuggestions
 apply_plugin zsh-users/zsh-syntax-highlighting
+
+# 在插件加载后统一初始化补全系统，避免重复调用
+autoload -Uz compinit && compinit
