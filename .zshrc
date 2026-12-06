@@ -49,7 +49,7 @@ export EDITOR=nvim
 source ~/.special.zsh
 
 # fzf
-if [ -x "$(which fzf)" ]; then
+if command -v fzf >/dev/null 2>&1; then
     # key bindings
     source <(fzf --zsh)
     # config
@@ -62,12 +62,12 @@ fi
 # download plugin from github, source it
 apply_plugin() {
     local all_plugins_dir="$HOME/.zsh_plugins"
-    mkdir -p "$all_plugins_dir"
 
     # check if plugin exists, if not download it
-    local plugin_name="$(basename $1)"
+    local plugin_name="${1:t}"
     local plugin_dir="$all_plugins_dir/$plugin_name"
     if [ ! -d "$plugin_dir" ]; then
+        mkdir -p "$all_plugins_dir"
         echo "Downloading $1"
         local plugin_url="https://github.com/$1.git"
         git clone --depth=1 "$plugin_url" "$plugin_dir" > /dev/null 2>&1
@@ -89,4 +89,10 @@ apply_plugin zsh-users/zsh-autosuggestions
 apply_plugin zsh-users/zsh-syntax-highlighting
 
 # 在插件加载后统一初始化补全系统，避免重复调用
+typeset -U fpath
 autoload -Uz compinit && compinit
+
+# 常用目录跳转；未安装时跳过
+if command -v zoxide >/dev/null 2>&1; then
+    eval "$(zoxide init zsh)"
+fi
